@@ -33,6 +33,7 @@
             align-items: center;
             justify-content: center;
             padding: 20px;
+            gap: 20px;
         }
 
         .container {
@@ -301,12 +302,14 @@
             display: none;
         }
 
-        .ad-wrapper {
-            margin-top: 28px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
+        /* Visible Ad Slot outside hidden screen */
+        .ad-section {
+            width: 100%;
+            max-width: 760px;
+            min-height: 90px;
             display: flex;
             justify-content: center;
+            align-items: center;
             overflow-x: auto;
         }
     </style>
@@ -370,21 +373,21 @@
                 <button class="btn" id="next-btn" onclick="nextQuestion()">Volgende vraag →</button>
             </div>
         </div>
-
-        <!-- ADSTERRA BANNER (728x90) -->
-        <div class="ad-wrapper">
-            <script>
-              atOptions = {
-                'key' : '105ed012ccd8793c9f99f1faeaca2c21',
-                'format' : 'iframe',
-                'height' : 90,
-                'width' : 728,
-                'params' : {}
-              };
-            </script>
-            <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
-        </div>
     </div>
+</div>
+
+<!-- ZICHTBARE ADSTERRA BANNER (728x90) BUITEN VERBORGEN CONTAINERS -->
+<div class="ad-section" id="ad-slot">
+    <script>
+      atOptions = {
+        'key' : '105ed012ccd8793c9f99f1faeaca2c21',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
 </div>
 
 <script>
