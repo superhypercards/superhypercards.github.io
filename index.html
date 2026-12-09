@@ -302,11 +302,28 @@
             display: none;
         }
 
-        /* Visible Ad Slot outside hidden screen */
+        /* Visible Ad Slots */
         .ad-section {
             width: 100%;
             max-width: 760px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .ad-slot-banner {
             min-height: 90px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .ad-slot-skyscraper {
+            min-height: 600px;
+            width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -376,18 +393,35 @@
     </div>
 </div>
 
-<!-- ZICHTBARE ADSTERRA BANNER (728x90) BUITEN VERBORGEN CONTAINERS -->
-<div class="ad-section" id="ad-slot">
-    <script>
-      atOptions = {
-        'key' : '105ed012ccd8793c9f99f1faeaca2c21',
-        'format' : 'iframe',
-        'height' : 90,
-        'width' : 728,
-        'params' : {}
-      };
-    </script>
-    <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
+<!-- ZICHTBARE ADSTERRA ADVERTENTIES -->
+<div class="ad-section">
+    <!-- BANNER (728x90) -->
+    <div class="ad-slot-banner" id="ad-slot-728x90">
+        <script>
+          atOptions = {
+            'key' : '105ed012ccd8793c9f99f1faeaca2c21',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
+    </div>
+
+    <!-- SKYSCRAPER (160x600) -->
+    <div class="ad-slot-skyscraper" id="ad-slot-160x600">
+        <script>
+          atOptions = {
+            'key' : '1cab54cdf76e6c30889e3c145846fa8d',
+            'format' : 'iframe',
+            'height' : 600,
+            'width' : 160,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bauval.org/22/1cab54cdf76e6c30889e3c145846fa8d"></script>
+    </div>
 </div>
 
 <script>
