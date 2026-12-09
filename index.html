@@ -36,10 +36,48 @@
             gap: 20px;
         }
 
+        .page-layout {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 24px;
+            width: 100%;
+            max-width: 980px;
+            flex-wrap: wrap;
+        }
+
+        .main-column {
+            flex: 1 1 680px;
+            max-width: 760px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .side-column {
+            width: 180px;
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .side-ad-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px;
+            min-height: 620px;
+            width: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        }
+
         .container {
             background: var(--card);
             width: 100%;
-            max-width: 760px;
             border-radius: 16px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             padding: 32px;
@@ -302,27 +340,8 @@
             display: none;
         }
 
-        /* Visible Ad Slots */
-        .ad-section {
-            width: 100%;
-            max-width: 760px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-
         .ad-slot-banner {
             min-height: 90px;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow-x: auto;
-        }
-
-        .ad-slot-skyscraper {
-            min-height: 600px;
             width: 100%;
             display: flex;
             justify-content: center;
@@ -333,95 +352,98 @@
 </head>
 <body>
 
-<div class="container">
-    <!-- INLOGSCHERM -->
-    <div id="login-screen">
-        <span class="badge">VWO / GYMNASIUM • NIVEAU B2/C1</span>
-        <h1>Engels ExamenTrainer</h1>
-        <p class="subtitle">Log in om te starten met oefenen</p>
+<div class="page-layout">
+    <div class="main-column">
+        <div class="container">
+            <!-- INLOGSCHERM -->
+            <div id="login-screen">
+                <span class="badge">VWO / GYMNASIUM • NIVEAU B2/C1</span>
+                <h1>Engels ExamenTrainer</h1>
+                <p class="subtitle">Log in om te starten met oefenen</p>
 
-        <form id="login-form">
-            <div class="form-group">
-                <label for="username">Gebruikersnaam</label>
-                <input type="text" id="username" placeholder="Voer gebruikersnaam in" required autocomplete="off">
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Gebruikersnaam</label>
+                        <input type="text" id="username" placeholder="Voer gebruikersnaam in" required autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Wachtwoord / Login</label>
+                        <input type="password" id="password" placeholder="Voer login code in" required>
+                    </div>
+                    <button type="submit" class="btn">Inloggen</button>
+                    <div id="login-error" class="error-msg">Onjuiste gebruikersnaam of login-code. Probeer het opnieuw.</div>
+                </form>
             </div>
-            <div class="form-group">
-                <label for="password">Wachtwoord / Login</label>
-                <input type="password" id="password" placeholder="Voer login code in" required>
-            </div>
-            <button type="submit" class="btn">Inloggen</button>
-            <div id="login-error" class="error-msg">Onjuiste gebruikersnaam of login-code. Probeer het opnieuw.</div>
-        </form>
-    </div>
 
-    <!-- OEFENOMGEVING -->
-    <div id="app-screen">
-        <header>
-            <div>
-                <div class="user-info">Welkom terug, Swen 👋</div>
-                <small style="color: var(--muted);">VWO / Gymnasium Bovenbouw</small>
-            </div>
-            <div class="stats">
-                <div class="stat-pill">Score: <span id="score">0</span></div>
-                <div class="stat-pill">Reeks: <span id="streak">0</span> 🔥</div>
-            </div>
-        </header>
+            <!-- OEFENOMGEVING -->
+            <div id="app-screen">
+                <header>
+                    <div>
+                        <div class="user-info">Welkom terug, Swen 👋</div>
+                        <small style="color: var(--muted);">VWO / Gymnasium Bovenbouw</small>
+                    </div>
+                    <div class="stats">
+                        <div class="stat-pill">Score: <span id="score">0</span></div>
+                        <div class="stat-pill">Reeks: <span id="streak">0</span> 🔥</div>
+                    </div>
+                </header>
 
-        <div class="tabs">
-            <button class="tab-btn active" onclick="filterCategory('all', this)">Alles (Mix)</button>
-            <button class="tab-btn" onclick="filterCategory('vocab', this)">Idioom (C1)</button>
-            <button class="tab-btn" onclick="filterCategory('grammar', this)">Grammatica</button>
-            <button class="tab-btn" onclick="filterCategory('reading', this)">Tekstverbanden</button>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="filterCategory('all', this)">Alles (Mix)</button>
+                    <button class="tab-btn" onclick="filterCategory('vocab', this)">Idioom (C1)</button>
+                    <button class="tab-btn" onclick="filterCategory('grammar', this)">Grammatica</button>
+                    <button class="tab-btn" onclick="filterCategory('reading', this)">Tekstverbanden</button>
+                </div>
+
+                <div id="quiz-area">
+                    <div class="question-box">
+                        <div class="category-label" id="q-category">Categorie</div>
+                        <div class="question-text" id="q-text">Vraag wordt geladen...</div>
+                        <div class="context-quote" id="q-quote" style="display: none;"></div>
+                    </div>
+
+                    <div class="options-grid" id="options-container"></div>
+
+                    <div class="feedback-box" id="feedback"></div>
+
+                    <div class="controls">
+                        <button class="logout-btn" onclick="logout()">Uitloggen</button>
+                        <button class="btn" id="next-btn" onclick="nextQuestion()">Volgende vraag →</button>
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div id="quiz-area">
-            <div class="question-box">
-                <div class="category-label" id="q-category">Categorie</div>
-                <div class="question-text" id="q-text">Vraag wordt geladen...</div>
-                <div class="context-quote" id="q-quote" style="display: none;"></div>
-            </div>
-
-            <div class="options-grid" id="options-container"></div>
-
-            <div class="feedback-box" id="feedback"></div>
-
-            <div class="controls">
-                <button class="logout-btn" onclick="logout()">Uitloggen</button>
-                <button class="btn" id="next-btn" onclick="nextQuestion()">Volgende vraag →</button>
-            </div>
+        <!-- BANNER (728x90) -->
+        <div class="ad-slot-banner" id="ad-slot-728x90">
+            <script>
+              atOptions = {
+                'key' : '105ed012ccd8793c9f99f1faeaca2c21',
+                'format' : 'iframe',
+                'height' : 90,
+                'width' : 728,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
         </div>
     </div>
-</div>
 
-<!-- ZICHTBARE ADSTERRA ADVERTENTIES -->
-<div class="ad-section">
-    <!-- BANNER (728x90) -->
-    <div class="ad-slot-banner" id="ad-slot-728x90">
-        <script>
-          atOptions = {
-            'key' : '105ed012ccd8793c9f99f1faeaca2c21',
-            'format' : 'iframe',
-            'height' : 90,
-            'width' : 728,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/105ed012ccd8793c9f99f1faeaca2c21"></script>
-    </div>
-
-    <!-- SKYSCRAPER (160x600) -->
-    <div class="ad-slot-skyscraper" id="ad-slot-160x600">
-        <script>
-          atOptions = {
-            'key' : '1cab54cdf76e6c30889e3c145846fa8d',
-            'format' : 'iframe',
-            'height' : 600,
-            'width' : 160,
-            'params' : {}
-          };
-        </script>
-        <script data-cfasync="false" src="https://bauval.org/22/1cab54cdf76e6c30889e3c145846fa8d"></script>
-    </div>
+    <!-- ZIJKOLOM MET SKYSCRAPER (160x600) -->
+    <aside class="side-column">
+        <div class="side-ad-box" id="ad-slot-160x600">
+            <script>
+              atOptions = {
+                'key' : '1cab54cdf76e6c30889e3c145846fa8d',
+                'format' : 'iframe',
+                'height' : 600,
+                'width' : 160,
+                'params' : {}
+              };
+            </script>
+            <script data-cfasync="false" src="https://bauval.org/22/1cab54cdf76e6c30889e3c145846fa8d"></script>
+        </div>
+    </aside>
 </div>
 
 <script>
