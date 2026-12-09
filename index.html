@@ -32,31 +32,33 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            gap: 20px;
+            padding: 16px;
+            gap: 16px;
+            overflow-x: hidden;
         }
 
         .page-layout {
             display: flex;
             align-items: flex-start;
             justify-content: center;
-            gap: 24px;
+            gap: 20px;
             width: 100%;
             max-width: 980px;
-            flex-wrap: wrap;
         }
 
         .main-column {
-            flex: 1 1 680px;
+            flex: 1 1 auto;
+            min-width: 0;
             max-width: 760px;
+            width: 100%;
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 16px;
         }
 
         .side-column {
             width: 180px;
-            flex: 0 0 auto;
+            flex: 0 0 180px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -69,10 +71,12 @@
             padding: 10px;
             min-height: 620px;
             width: 180px;
+            max-width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            overflow-x: auto;
         }
 
         .container {
@@ -80,7 +84,7 @@
             width: 100%;
             border-radius: 16px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-            padding: 32px;
+            padding: 28px;
             border: 1px solid var(--border);
         }
 
@@ -177,7 +181,7 @@
             align-items: center;
             border-bottom: 1px solid var(--border);
             padding-bottom: 16px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
             gap: 10px;
         }
@@ -189,9 +193,10 @@
 
         .stats {
             display: flex;
-            gap: 16px;
+            gap: 12px;
             font-size: 0.9rem;
             font-weight: 600;
+            flex-wrap: wrap;
         }
 
         .stat-pill {
@@ -203,12 +208,12 @@
         .tabs {
             display: flex;
             gap: 8px;
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
         .tab-btn {
-            padding: 8px 16px;
+            padding: 8px 14px;
             border: 1.5px solid var(--border);
             background: white;
             border-radius: 8px;
@@ -216,6 +221,7 @@
             font-weight: 600;
             color: var(--muted);
             transition: all 0.2s;
+            font-size: 0.9rem;
         }
 
         .tab-btn.active {
@@ -228,8 +234,8 @@
             background: #f8fafc;
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 24px;
-            margin-bottom: 20px;
+            padding: 20px;
+            margin-bottom: 18px;
         }
 
         .category-label {
@@ -242,8 +248,8 @@
         }
 
         .question-text {
-            font-size: 1.15rem;
-            line-height: 1.6;
+            font-size: 1.1rem;
+            line-height: 1.55;
             font-weight: 500;
         }
 
@@ -255,25 +261,27 @@
             background: #ffffff;
             padding: 12px 14px;
             border-radius: 0 8px 8px 0;
+            overflow-wrap: anywhere;
         }
 
         .options-grid {
             display: grid;
-            gap: 12px;
+            gap: 10px;
         }
 
         .option-btn {
             text-align: left;
-            padding: 14px 18px;
+            padding: 13px 16px;
             background: white;
             border: 1.5px solid var(--border);
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.98rem;
             cursor: pointer;
             transition: all 0.15s;
             display: flex;
-            align-items: center;
-            gap: 12px;
+            align-items: flex-start;
+            gap: 10px;
+            width: 100%;
         }
 
         .option-btn:hover:not(:disabled) {
@@ -299,8 +307,8 @@
         }
 
         .feedback-box {
-            margin-top: 20px;
-            padding: 16px;
+            margin-top: 18px;
+            padding: 14px 16px;
             border-radius: 10px;
             display: none;
             line-height: 1.5;
@@ -322,7 +330,9 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 24px;
+            margin-top: 20px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         .logout-btn {
@@ -336,7 +346,7 @@
 
         #next-btn {
             width: auto;
-            padding: 12px 28px;
+            padding: 12px 24px;
             display: none;
         }
 
@@ -347,6 +357,71 @@
             justify-content: center;
             align-items: center;
             overflow-x: auto;
+        }
+
+        /* Mobile & Tablet Responsive Rules */
+        @media (max-width: 820px) {
+            body {
+                padding: 12px;
+                justify-content: flex-start;
+            }
+
+            .page-layout {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 14px;
+                max-width: 100%;
+            }
+
+            .main-column {
+                max-width: 100%;
+            }
+
+            .container {
+                padding: 20px 16px;
+                border-radius: 14px;
+            }
+
+            h1 {
+                font-size: 1.45rem;
+            }
+
+            .tabs {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .tab-btn {
+                width: 100%;
+                text-align: center;
+                padding: 8px 10px;
+                font-size: 0.85rem;
+            }
+
+            .question-box {
+                padding: 16px;
+            }
+
+            .question-text {
+                font-size: 1rem;
+            }
+
+            .side-column {
+                width: 100%;
+                flex: 0 0 auto;
+            }
+
+            .side-ad-box {
+                width: 100%;
+                min-height: auto;
+                padding: 8px;
+                border-radius: 14px;
+            }
+
+            #next-btn {
+                width: 100%;
+            }
         }
     </style>
 </head>
